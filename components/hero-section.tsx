@@ -93,21 +93,23 @@ export function HeroSection() {
             and building fast, reliable software that people actually use.
           </p>
 
-          {/* "Right now building" Line */}
+          {/* Completed Project Line */}
           <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground pt-1">
-            <span>Right now building</span>
-            <Link
-              href="#projects"
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/25 hover:bg-amber-500/20 hover:scale-105 transition-all shadow-sm group"
+            <span>Completed</span>
+            <a
+              href="https://lifeflow-3.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 hover:bg-emerald-500/20 hover:scale-105 transition-all shadow-sm group"
             >
               <span className="relative flex size-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full size-2 bg-amber-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full size-2 bg-emerald-500"></span>
               </span>
-              <span className="font-semibold text-foreground group-hover:text-amber-500 transition-colors">Life-Flow</span>
+              <span className="font-semibold text-foreground group-hover:text-emerald-500 transition-colors">Life-Flow</span>
               <span className="text-[11px] text-muted-foreground hidden sm:inline">— AI Decision Simulation</span>
               <ArrowUpRight className="size-3 text-muted-foreground group-hover:text-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
+            </a>
           </div>
         </motion.div>
 
