@@ -46,8 +46,8 @@ export const ALL_PROJECTS: ProjectItem[] = [
       "An AI-powered decision simulation platform that helps users explore possible outcomes, risks, and future scenarios before making important decisions.",
     image: "/life-flow.png",
     statusBadge: <CompletedBadge />,
-    liveLink: "https://lifeflow-3.vercel.app/",
-    link: "https://lifeflow-3.vercel.app/",
+    liveLink: "https://lifeflow-3gyo.vercel.app/",
+    link: "https://lifeflow-3gyo.vercel.app/",
     technologies: [
       { name: "React", src: "/react.png" },
       { name: "Next.js", src: "/next.png", invertDark: true },

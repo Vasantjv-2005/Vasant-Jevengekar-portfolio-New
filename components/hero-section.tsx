@@ -97,7 +97,7 @@ export function HeroSection() {
           <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground pt-1">
             <span>Completed</span>
             <a
-              href="https://lifeflow-3.vercel.app/"
+              href="https://lifeflow-3gyo.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 hover:bg-emerald-500/20 hover:scale-105 transition-all shadow-sm group"
