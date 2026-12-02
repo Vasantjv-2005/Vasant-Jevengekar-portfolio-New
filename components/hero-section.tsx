@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
-import { Mail, FileText, ArrowUpRight, Sparkles, MapPin } from "lucide-react"
+import { Mail, FileText, ArrowUpRight, Sparkles, MapPin, ShieldCheck } from "lucide-react"
 
 export function HeroSection() {
   const container = {
@@ -110,6 +110,20 @@ export function HeroSection() {
               <span className="text-[11px] text-muted-foreground hidden sm:inline">— AI Decision Simulation</span>
               <ArrowUpRight className="size-3 text-muted-foreground group-hover:text-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
+          </div>
+
+          {/* Passport Number & Global Readiness */}
+          <div className="pt-1 space-y-1.5">
+            <div className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+              <span>Passport No:</span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25 tracking-wider shadow-sm">
+                <ShieldCheck className="size-3.5 text-emerald-500" />
+                BF438386
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-muted-foreground/90">
+              Open to global opportunities, international relocation, and cross-border engineering collaborations.
+            </p>
           </div>
         </motion.div>
 
