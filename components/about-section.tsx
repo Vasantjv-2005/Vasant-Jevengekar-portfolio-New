@@ -17,25 +17,25 @@ export function AboutSection() {
 
   const item = {
     hidden: { opacity: 0, y: 16 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
-      transition: { duration: 0.5 } 
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.5 },
     },
   }
 
   return (
-    <section id="about" className="relative py-12 sm:py-16 px-4 max-w-4xl mx-auto">
+    <section id="about" className="relative py-12 sm:py-16 px-4 max-w-4xl mx-auto scroll-mt-24">
       <motion.div
         variants={container}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-80px" }}
-        className="flex flex-col gap-6 relative z-10"
+        className="liquid-glass-card rounded-[2.25rem] p-6 sm:p-10 md:p-12 flex flex-col gap-6 relative z-10 overflow-hidden"
       >
         {/* Top Pill Badge */}
         <motion.div variants={item} className="flex items-center">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary border border-primary/20">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium liquid-glass-pill text-indigo-700 dark:text-sky-300">
             <Sparkles className="size-3" />
             <span>About Me</span>
           </div>
@@ -61,12 +61,14 @@ export function AboutSection() {
           </p>
         </motion.div>
 
-        {/* Highlights Row matching Hero Section aesthetic */}
-        <motion.div variants={item} className="grid sm:grid-cols-3 gap-3.5 pt-2">
+        {/* Highlights Row with Floating Liquid Glass Cards */}
+        <motion.div variants={item} className="grid sm:grid-cols-3 gap-4 pt-2">
           {/* Card 1 */}
-          <div className="p-4 rounded-2xl bg-secondary/40 dark:bg-card/40 border border-black/5 dark:border-white/5 backdrop-blur-sm space-y-1.5 transition-all hover:-translate-y-0.5">
+          <div className="p-5 rounded-2xl liquid-glass-card space-y-2 transition-all duration-300 hover:-translate-y-1">
             <div className="flex items-center gap-2 text-foreground font-semibold text-sm">
-              <Code2 className="size-4 text-primary" />
+              <div className="p-1.5 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400">
+                <Code2 className="size-4" />
+              </div>
               <span>Modern Frontend</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
@@ -75,9 +77,11 @@ export function AboutSection() {
           </div>
 
           {/* Card 2 */}
-          <div className="p-4 rounded-2xl bg-secondary/40 dark:bg-card/40 border border-black/5 dark:border-white/5 backdrop-blur-sm space-y-1.5 transition-all hover:-translate-y-0.5">
+          <div className="p-5 rounded-2xl liquid-glass-card space-y-2 transition-all duration-300 hover:-translate-y-1">
             <div className="flex items-center gap-2 text-foreground font-semibold text-sm">
-              <Cpu className="size-4 text-primary" />
+              <div className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                <Cpu className="size-4" />
+              </div>
               <span>Scalable Backend</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">
@@ -86,9 +90,11 @@ export function AboutSection() {
           </div>
 
           {/* Card 3 */}
-          <div className="p-4 rounded-2xl bg-secondary/40 dark:bg-card/40 border border-black/5 dark:border-white/5 backdrop-blur-sm space-y-1.5 transition-all hover:-translate-y-0.5">
+          <div className="p-5 rounded-2xl liquid-glass-card space-y-2 transition-all duration-300 hover:-translate-y-1">
             <div className="flex items-center gap-2 text-foreground font-semibold text-sm">
-              <GraduationCap className="size-4 text-primary" />
+              <div className="p-1.5 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400">
+                <GraduationCap className="size-4" />
+              </div>
               <span>AI Research</span>
             </div>
             <p className="text-xs text-muted-foreground leading-relaxed">

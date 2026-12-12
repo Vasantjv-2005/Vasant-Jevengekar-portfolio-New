@@ -81,7 +81,7 @@ export function ResearchSection() {
 
       {/* Section Header */}
       <div className="text-center mb-10 md:mb-12">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-3">
+        <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full liquid-glass-pill text-indigo-700 dark:text-sky-300 text-xs font-semibold mb-3">
           <BookOpen className="size-3.5" />
           <span>Articles &amp; Publications</span>
         </div>
@@ -96,8 +96,8 @@ export function ResearchSection() {
       {/* Research Paper Premium Card */}
       <div className="max-w-4xl mx-auto">
         <MagicCard 
-          className="glass-card rounded-2xl md:rounded-3xl p-6 md:p-8 border border-black/10 dark:border-white/10 relative overflow-hidden transition-all duration-300 hover:border-primary/40 shadow-xl"
-          glareColor="rgba(6, 182, 212, 0.2)"
+          className="liquid-glass-card rounded-3xl md:rounded-[2rem] p-6 md:p-8 relative overflow-hidden transition-all duration-300"
+          glareColor="rgba(125, 211, 252, 0.25)"
         >
           {/* Subtle Corner Glow */}
           <div className="absolute -top-20 -right-20 size-56 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
@@ -162,17 +162,17 @@ export function ResearchSection() {
           </div>
 
           {/* Research Description Callout */}
-          <div className="p-4 md:p-5 rounded-xl bg-secondary/40 dark:bg-white/[0.02] border border-black/5 dark:border-white/5 mb-6 relative z-10">
+          <div className="p-4 md:p-5 rounded-2xl bg-white/45 dark:bg-white/[0.04] backdrop-blur-md border border-white/60 dark:border-white/10 mb-6 relative z-10">
             <p className="text-xs md:text-sm text-muted-foreground leading-relaxed">
               Published a research paper titled “ <span className="italic font-semibold text-foreground">Beyond the Resume: An AI-Based Skill Graph Framework for Predicting Future Employability</span> ”, published by ICSSR-SRC in the International Journal for Innovative Engineering and Management Research.
             </p>
             
             {/* Topic Chips */}
-            <div className="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-black/5 dark:border-white/5">
+            <div className="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-black/5 dark:border-white/10">
               {RESEARCH_PAPER.topics.map((topic, i) => (
                 <span 
                   key={i}
-                  className="px-2 py-0.5 text-[11px] rounded-md bg-background/80 dark:bg-white/5 border border-black/5 dark:border-white/10 text-muted-foreground font-medium"
+                  className="px-2.5 py-0.5 text-[11px] rounded-full liquid-glass-pill text-muted-foreground font-medium"
                 >
                   #{topic}
                 </span>
@@ -183,8 +183,8 @@ export function ResearchSection() {
           {/* Publication & Presentation Details Grid */}
           <div className="grid sm:grid-cols-2 gap-3.5 mb-6 relative z-10">
             {/* Journal Details */}
-            <div className="p-3.5 rounded-xl bg-secondary/30 dark:bg-zinc-900/40 border border-black/5 dark:border-white/5">
-              <div className="flex items-center gap-1.5 mb-1.5 text-primary font-semibold text-xs">
+            <div className="p-4 rounded-2xl bg-white/45 dark:bg-white/[0.04] backdrop-blur-md border border-white/60 dark:border-white/10">
+              <div className="flex items-center gap-1.5 mb-1.5 text-sky-600 dark:text-sky-300 font-semibold text-xs">
                 <BookOpen className="size-3.5" />
                 <span>Journal Details</span>
               </div>
@@ -198,8 +198,8 @@ export function ResearchSection() {
             </div>
 
             {/* Presentation Details */}
-            <div className="p-3.5 rounded-xl bg-secondary/30 dark:bg-zinc-900/40 border border-black/5 dark:border-white/5">
-              <div className="flex items-center gap-1.5 mb-1.5 text-purple-400 font-semibold text-xs">
+            <div className="p-4 rounded-2xl bg-white/45 dark:bg-white/[0.04] backdrop-blur-md border border-white/60 dark:border-white/10">
+              <div className="flex items-center gap-1.5 mb-1.5 text-purple-500 dark:text-purple-300 font-semibold text-xs">
                 <GraduationCap className="size-3.5" />
                 <span>Seminar &amp; Presentation</span>
               </div>
@@ -207,20 +207,20 @@ export function ResearchSection() {
                 {RESEARCH_PAPER.presentation}
               </p>
               <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-                <Calendar className="size-3 text-primary/70" />
+                <Calendar className="size-3 text-sky-500 dark:text-sky-300" />
                 <span>Dates: <strong className="text-foreground">{RESEARCH_PAPER.presentationDates}</strong></span>
               </div>
             </div>
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 relative z-10 pt-2 border-t border-black/5 dark:border-white/5">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 relative z-10 pt-2 border-t border-black/5 dark:border-white/10">
             {/* Read Research Paper Button */}
             <a
               href={RESEARCH_PAPER.articleUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs md:text-sm font-semibold hover:bg-primary/90 transition-all hover:scale-[1.02] shadow-[0_0_20px_rgba(var(--primary),0.25)] text-center cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full liquid-glass-btn-primary text-xs md:text-sm font-semibold hover:scale-[1.02] active:scale-95 text-center cursor-pointer"
             >
               <FileText className="size-3.5" />
               <span>Read Research Paper</span>

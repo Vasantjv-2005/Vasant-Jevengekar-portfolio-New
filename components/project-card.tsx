@@ -21,18 +21,18 @@ interface ProjectCardProps {
 
 export function ProjectCard({ title, description, longDescription, image, liveLink, githubLink, link, technologies, statusBadge }: ProjectCardProps) {
   return (
-    <MagicCard className="group h-full flex flex-col rounded-2xl bg-transparent border border-black/10 dark:border-white/10 overflow-hidden hover:border-primary/50 transition-colors" glareColor="rgba(147, 51, 234, 0.2)">
-      <div className="relative w-full h-56 overflow-hidden border-b border-black/5 dark:border-white/5">
+    <MagicCard className="group h-full flex flex-col rounded-3xl liquid-glass-card overflow-hidden transition-all duration-300 hover:-translate-y-1" glareColor="rgba(165, 180, 252, 0.25)">
+      <div className="relative w-[calc(100%-1.5rem)] h-56 mx-3 mt-3 rounded-2xl overflow-hidden border border-white/60 dark:border-white/10 shadow-sm">
         <Image
           src={image}
           alt={title}
           fill
-          className="object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out"
+          className="object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
         />
       </div>
       
       <CardContent className="flex-grow flex flex-col pt-6 px-6 pb-6 relative z-20 bg-transparent">
-        <h3 className="text-2xl font-bold text-foreground mb-1 group-hover:text-primary transition-colors">{title}</h3>
+        <h3 className="text-2xl font-bold text-foreground mb-1 group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors">{title}</h3>
         <p className="text-sm font-medium text-muted-foreground mb-3">{description}</p>
         
         {statusBadge && (
@@ -45,7 +45,7 @@ export function ProjectCard({ title, description, longDescription, image, liveLi
           {longDescription}
         </p>
         
-        <div className="flex flex-wrap items-center gap-2 mb-6 p-3 bg-secondary/50 rounded-xl border border-black/5 dark:border-white/5">
+        <div className="flex flex-wrap items-center gap-2.5 mb-6 p-3 bg-white/45 dark:bg-white/[0.04] backdrop-blur-md rounded-2xl border border-white/60 dark:border-white/10">
           {technologies.map((tech, idx) => (
             <motion.div
               key={idx}
@@ -69,7 +69,7 @@ export function ProjectCard({ title, description, longDescription, image, liveLi
               href={liveLink} 
               target="_blank" 
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center w-full py-3 px-4 bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 rounded-xl font-semibold transition-all hover:shadow-[0_0_15px_rgba(var(--primary),0.3)]"
+              className="inline-flex items-center justify-center w-full py-3 px-4 liquid-glass-btn-primary rounded-full font-semibold hover:scale-[1.02] active:scale-95"
             >
               Live Project
               <ExternalLink className="ml-2 size-4" />
@@ -80,7 +80,7 @@ export function ProjectCard({ title, description, longDescription, image, liveLi
               href={githubLink} 
               target="_blank" 
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center w-full py-3 px-4 bg-foreground/5 hover:bg-foreground/10 text-foreground border border-foreground/10 rounded-xl font-semibold transition-all"
+              className="inline-flex items-center justify-center w-full py-3 px-4 liquid-glass-btn text-foreground rounded-full font-semibold hover:scale-[1.02] active:scale-95"
             >
               GitHub Link
               <ExternalLink className="ml-2 size-4" />
@@ -91,7 +91,7 @@ export function ProjectCard({ title, description, longDescription, image, liveLi
               href={link} 
               target="_blank" 
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center w-full py-3 px-4 bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 rounded-xl font-semibold transition-all hover:shadow-[0_0_15px_rgba(var(--primary),0.3)]"
+              className="inline-flex items-center justify-center w-full py-3 px-4 liquid-glass-btn-primary rounded-full font-semibold hover:scale-[1.02] active:scale-95"
             >
               View Project
               <ExternalLink className="ml-2 size-4" />

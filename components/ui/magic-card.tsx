@@ -10,18 +10,18 @@ interface MagicCardProps {
   id?: string
 }
 
-export function MagicCard({ children, className = "", glareColor = "rgba(255,255,255,0.1)", id }: MagicCardProps) {
+export function MagicCard({ children, className = "", glareColor = "rgba(255,255,255,0.28)", id }: MagicCardProps) {
   const ref = useRef<HTMLDivElement>(null)
   const [isHovered, setIsHovered] = useState(false)
 
   const x = useMotionValue(0)
   const y = useMotionValue(0)
 
-  const mouseXSpring = useSpring(x, { stiffness: 300, damping: 20 })
-  const mouseYSpring = useSpring(y, { stiffness: 300, damping: 20 })
+  const mouseXSpring = useSpring(x, { stiffness: 260, damping: 24 })
+  const mouseYSpring = useSpring(y, { stiffness: 260, damping: 24 })
 
-  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["10deg", "-10deg"])
-  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-10deg", "10deg"])
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ["4deg", "-4deg"])
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ["-4deg", "4deg"])
   const glareX = useTransform(mouseXSpring, [-0.5, 0.5], ["0%", "100%"])
   const glareY = useTransform(mouseYSpring, [-0.5, 0.5], ["0%", "100%"])
 
@@ -55,14 +55,16 @@ export function MagicCard({ children, className = "", glareColor = "rgba(255,255
         rotateY,
         transformStyle: "preserve-3d",
       }}
-      className={`relative w-full rounded-xl transition-all duration-300 ease-out ${isHovered ? "z-10 shadow-2xl" : "z-0"} ${className}`}
+      className={`relative w-full rounded-3xl transition-all duration-300 ease-out ${isHovered ? "z-10" : "z-0"} ${className}`}
     >
-      <div className="absolute inset-0 rounded-xl overflow-hidden pointer-events-none">
+      {/* Subtle Liquid Glass specular sheen */}
+      <div className="absolute inset-0 rounded-[inherit] overflow-hidden pointer-events-none">
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/80 dark:via-white/30 to-transparent opacity-80" />
         <motion.div
-          className="absolute inset-0 w-full h-full opacity-0 transition-opacity duration-300 mix-blend-overlay"
+          className="absolute inset-0 w-full h-full opacity-0 transition-opacity duration-300"
           style={{
-            background: `radial-gradient(circle at ${glareX.get()} ${glareY.get()}, ${glareColor}, transparent 80%)`,
-            opacity: isHovered ? 1 : 0,
+            background: `radial-gradient(circle at ${glareX.get()} ${glareY.get()}, ${glareColor}, transparent 70%)`,
+            opacity: isHovered ? 0.55 : 0,
           }}
         />
       </div>

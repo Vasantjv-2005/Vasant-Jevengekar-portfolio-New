@@ -24,7 +24,7 @@ export function ThemeToggle({ className = "", isStandalone = true }: ThemeToggle
         variant="outline" 
         size="icon" 
         disabled 
-        className={`size-9 rounded-full border-black/10 dark:border-white/10 bg-background/50 backdrop-blur-sm ${className}`}
+        className={`size-9 rounded-full liquid-glass-btn ${className}`}
       >
         <Sun className="size-4" />
       </Button>
@@ -37,7 +37,7 @@ export function ThemeToggle({ className = "", isStandalone = true }: ThemeToggle
       variant="outline"
       size="icon"
       onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-      className={`size-9 rounded-full border-black/10 dark:border-white/10 bg-background/50 hover:bg-secondary backdrop-blur-sm transition-all duration-300 hover:rotate-12 ${className}`}
+      className={`size-9 rounded-full liquid-glass-btn hover:scale-105 hover:rotate-12 ${className}`}
       aria-label="Toggle theme"
     >
       {theme === "light" ? (

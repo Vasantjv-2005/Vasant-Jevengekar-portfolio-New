@@ -192,9 +192,9 @@ export function ExperienceSection() {
         <div className="flex justify-center">
           <button
             onClick={toggleAll}
-            className="text-sm font-medium px-4 py-2 rounded-full border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 transition-colors text-foreground flex items-center gap-2 backdrop-blur-md"
+            className="text-sm font-medium px-5 py-2.5 rounded-full liquid-glass-btn text-foreground flex items-center gap-2 hover:scale-[1.03] active:scale-95 cursor-pointer"
           >
-            <Sparkles className="size-4 text-primary" />
+            <Sparkles className="size-4 text-sky-500 dark:text-sky-400" />
             {openIds.length === experiences.length
               ? "Collapse All Experiences"
               : "Expand All Experiences"}
@@ -202,82 +202,92 @@ export function ExperienceSection() {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="max-w-4xl mx-auto relative pl-6 md:pl-10 space-y-6">
+        {/* Elegant Glass Timeline Rail */}
+        <div
+          aria-hidden="true"
+          className="absolute left-2 md:left-3.5 top-4 bottom-16 w-px bg-gradient-to-b from-sky-400/60 via-indigo-400/40 to-transparent"
+        />
+
         {experiences.map((exp) => {
           const isOpen = openIds.includes(exp.id)
 
           return (
-            <div
-              key={exp.id}
-              className="group rounded-3xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-white/5 backdrop-blur-xl transition-all duration-300 hover:border-primary/40 overflow-hidden shadow-sm hover:shadow-lg"
-            >
-              {/* Card Header / Dropdown Trigger */}
-              <div className="p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors hover:bg-black/5 dark:hover:bg-white/5">
-                <button
-                  type="button"
-                  onClick={() => toggleExperience(exp.id)}
-                  className="text-left space-y-2 flex-1 cursor-pointer"
-                >
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
-                      <Building2 className="size-3.5" />
-                      {exp.company}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground bg-black/5 dark:bg-white/5 px-3 py-1 rounded-full border border-black/10 dark:border-white/10">
-                      <Calendar className="size-3.5" />
-                      {exp.duration}
-                    </span>
-                  </div>
-                  <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
-                    {exp.role}
-                  </h3>
-                </button>
+            <div key={exp.id} className="relative">
+              {/* Timeline Glass Node */}
+              <div
+                aria-hidden="true"
+                className="absolute -left-6 md:-left-[33px] top-8 size-3.5 rounded-full liquid-glass-pill border-2 border-sky-400/80 dark:border-sky-300/80 shadow-[0_0_12px_rgba(56,189,248,0.45)]"
+              />
 
-                <div className="flex items-center justify-between md:justify-end gap-3 shrink-0 flex-wrap">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <Badge
-                      variant="outline"
-                      className="border-black/10 dark:border-white/10 text-foreground bg-black/5 dark:bg-white/5 px-3 py-1 font-medium"
-                    >
-                      {exp.type}
-                    </Badge>
-
-                    {exp.certificate && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation()
-                          setSelectedCertificate({
-                            title: `${exp.company} Certificate`,
-                            image: exp.certificate!
-                          })
-                        }}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-primary/15 text-primary border border-primary/30 hover:bg-primary/25 transition-all shadow-sm"
-                      >
-                        <Award className="size-3.5" />
-                        Certificate
-                      </button>
-                    )}
-
-                    <Badge className="bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25 flex items-center gap-1.5 font-semibold px-3 py-1 shadow-sm">
-                      <CheckCircle2 className="size-3.5 text-emerald-500 shrink-0" />
-                      Completed
-                    </Badge>
-                  </div>
-
+              <div className="group rounded-3xl liquid-glass-card transition-all duration-300 hover:-translate-y-0.5 overflow-hidden">
+                {/* Card Header / Dropdown Trigger */}
+                <div className="p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-colors hover:bg-white/25 dark:hover:bg-white/[0.03]">
                   <button
                     type="button"
                     onClick={() => toggleExperience(exp.id)}
-                    className="size-9 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-foreground group-hover:border-primary/40 group-hover:text-primary transition-all duration-300 cursor-pointer"
+                    className="text-left space-y-2 flex-1 cursor-pointer"
                   >
-                    <ChevronDown
-                      className={`size-5 transition-transform duration-300 ${
-                        isOpen ? "rotate-180 text-primary" : ""
-                      }`}
-                    />
+                    <div className="flex items-center gap-2.5 flex-wrap">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-700 dark:text-sky-300 liquid-glass-pill px-3 py-1 rounded-full">
+                        <Building2 className="size-3.5" />
+                        {exp.company}
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground bg-white/50 dark:bg-white/[0.05] px-3 py-1 rounded-full border border-white/60 dark:border-white/10">
+                        <Calendar className="size-3.5" />
+                        {exp.duration}
+                      </span>
+                    </div>
+                    <h3 className="text-2xl font-bold text-foreground group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-colors">
+                      {exp.role}
+                    </h3>
                   </button>
+
+                  <div className="flex items-center justify-between md:justify-end gap-3 shrink-0 flex-wrap">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <Badge
+                        variant="outline"
+                        className="border-white/60 dark:border-white/15 text-foreground bg-white/50 dark:bg-white/[0.06] backdrop-blur-md px-3 py-1 font-medium rounded-full"
+                      >
+                        {exp.type}
+                      </Badge>
+
+                      {exp.certificate && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            setSelectedCertificate({
+                              title: `${exp.company} Certificate`,
+                              image: exp.certificate!
+                            })
+                          }}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full liquid-glass-btn text-indigo-700 dark:text-sky-300 hover:scale-105 cursor-pointer"
+                        >
+                          <Award className="size-3.5" />
+                          Certificate
+                        </button>
+                      )}
+
+                      <Badge className="bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 backdrop-blur-md hover:bg-emerald-500/20 flex items-center gap-1.5 font-semibold px-3 py-1 shadow-sm rounded-full">
+                        <CheckCircle2 className="size-3.5 text-emerald-500 shrink-0" />
+                        Completed
+                      </Badge>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => toggleExperience(exp.id)}
+                      className="size-9 rounded-full liquid-glass-btn flex items-center justify-center text-foreground group-hover:text-sky-600 dark:group-hover:text-sky-300 transition-all duration-300 cursor-pointer"
+                    >
+                      <ChevronDown
+                        className={`size-5 transition-transform duration-300 ${
+                          isOpen ? "rotate-180 text-sky-600 dark:text-sky-300" : ""
+                        }`}
+                      />
+                    </button>
+                  </div>
                 </div>
-              </div>
 
               {/* Dropdown Expanded Content */}
               <AnimatePresence initial={false}>
@@ -377,7 +387,7 @@ export function ExperienceSection() {
                             href={exp.projectLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 text-sm font-semibold text-primary bg-primary/10 hover:bg-primary/20 border border-primary/20 px-4 py-2 rounded-xl transition-all"
+                            className="inline-flex items-center gap-2 text-sm font-semibold text-foreground liquid-glass-btn px-4 py-2 rounded-full hover:scale-[1.03]"
                           >
                             <span>View Live Project</span>
                             <ExternalLink className="size-4" />
@@ -388,6 +398,7 @@ export function ExperienceSection() {
                   </motion.div>
                 )}
               </AnimatePresence>
+              </div>
             </div>
           )
         })}
@@ -402,7 +413,7 @@ export function ExperienceSection() {
               <Badge
                 key={i}
                 variant="secondary"
-                className="px-4 py-2 text-sm bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 border border-black/10 dark:border-white/10 text-foreground backdrop-blur-md font-medium"
+                className="px-4 py-2 text-sm liquid-glass-pill text-foreground font-medium rounded-full"
               >
                 {company}
               </Badge>
@@ -419,14 +430,14 @@ export function ExperienceSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedCertificate(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xl"
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-3xl w-full bg-background/90 dark:bg-zinc-900/90 border border-black/10 dark:border-white/10 rounded-3xl p-6 overflow-hidden shadow-2xl"
+              className="relative max-w-3xl w-full liquid-glass-card rounded-3xl p-6 overflow-hidden"
             >
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">

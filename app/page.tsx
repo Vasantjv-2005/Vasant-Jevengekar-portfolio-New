@@ -34,12 +34,13 @@ const staggerContainer = {
 
 export default function Portfolio() {
   return (
-    <div className="min-h-screen relative overflow-hidden selection:bg-primary/30 selection:text-primary">
+    <div className="min-h-screen relative overflow-x-clip selection:bg-primary/30 selection:text-primary">
       <CursorGlow />
       <AnimatedBackground />
       
       <Navbar />
 
+      <main className="relative z-10">
       <HeroSection />
 
       {/* About Me Section */}
@@ -88,7 +89,7 @@ export default function Portfolio() {
 
         {/* View All Projects Button - navigates to dedicated /projects page */}
         <motion.div variants={fadeUpVariant} className="text-center mt-12 flex justify-center items-center">
-          <Button asChild size="lg" className="rounded-full px-8 py-6 text-base font-bold bg-foreground text-background hover:bg-foreground/90 transition-all hover:scale-105 shadow-[0_0_30px_rgba(var(--primary),0.25)]">
+          <Button asChild size="lg" className="rounded-full px-8 py-6 text-base font-bold liquid-glass-btn-primary hover:scale-[1.03] active:scale-95">
             <Link 
               href="/projects"
               className="inline-flex items-center gap-2"
@@ -114,16 +115,16 @@ export default function Portfolio() {
         <div className="grid lg:grid-cols-2 gap-16 max-w-6xl mx-auto">
           <motion.div variants={fadeUpVariant} className="space-y-8">
             <h2 className="text-4xl font-black mb-8 flex items-center gap-4">
-              <Palette className="size-10 text-primary" />
+              <Palette className="size-10 text-sky-500 dark:text-sky-400" />
               Services
             </h2>
-            <MagicCard className="p-8 glass-card rounded-3xl mb-6">
+            <MagicCard className="p-8 liquid-glass-card rounded-3xl mb-6" glareColor="rgba(125, 211, 252, 0.22)">
               <h3 className="text-2xl font-bold mb-4 text-foreground">Web Designer</h3>
               <p className="text-muted-foreground leading-relaxed text-lg">
                 I transform ideas into engaging digital experiences with visually stunning and user-friendly interfaces.
               </p>
             </MagicCard>
-            <MagicCard className="p-8 glass-card rounded-3xl" glareColor="rgba(147, 51, 234, 0.2)">
+            <MagicCard className="p-8 liquid-glass-card rounded-3xl" glareColor="rgba(165, 180, 252, 0.24)">
               <h3 className="text-2xl font-bold mb-4 text-foreground">Web Developer</h3>
               <p className="text-muted-foreground leading-relaxed text-lg">
                 I build fast, functional, and user-focused websites turning ideas into interactive digital experiences using modern web technologies.
@@ -133,19 +134,19 @@ export default function Portfolio() {
 
           <motion.div variants={fadeUpVariant} className="space-y-8">
             <h2 className="text-4xl font-black mb-8 flex items-center gap-4">
-              <GraduationCap className="size-10 text-accent" />
+              <GraduationCap className="size-10 text-indigo-500 dark:text-indigo-400" />
               Education
             </h2>
-            <MagicCard className="p-8 glass-card rounded-3xl mb-6 border-l-4 border-l-accent">
+            <MagicCard className="p-8 liquid-glass-card rounded-3xl mb-6 border-l-4 border-l-indigo-400/80" glareColor="rgba(165, 180, 252, 0.22)">
               <h3 className="text-2xl font-bold mb-2 text-foreground">BS-MS in Computer Science</h3>
-              <p className="text-accent mb-4 font-mono text-sm">Vishwa Vishwani Institute · 2023 - Present</p>
+              <p className="text-indigo-600 dark:text-indigo-300 mb-4 font-mono text-sm">Vishwa Vishwani Institute · 2023 - Present</p>
               <p className="text-muted-foreground leading-relaxed">
                 Currently pursuing Bachelor of Science in Computer Science, focusing on modern software development practices and emerging technologies.
               </p>
             </MagicCard>
-            <MagicCard className="p-8 glass-card rounded-3xl border-l-4 border-l-primary/50">
+            <MagicCard className="p-8 liquid-glass-card rounded-3xl border-l-4 border-l-sky-400/80" glareColor="rgba(125, 211, 252, 0.22)">
               <h3 className="text-2xl font-bold mb-2 text-foreground">High School</h3>
-              <p className="text-primary/80 mb-4 font-mono text-sm">Narayana Junior College · Graduated 2020</p>
+              <p className="text-sky-600 dark:text-sky-300 mb-4 font-mono text-sm">Narayana Junior College · Graduated 2020</p>
               <p className="text-muted-foreground leading-relaxed">
                 Completed high school education with an outstanding 10.0 CGPA, demonstrating academic excellence and dedication to learning.
               </p>
@@ -161,18 +162,20 @@ export default function Portfolio() {
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
         variants={fadeUpVariant}
-        className="container mx-auto px-4 py-40 relative"
+        className="container mx-auto px-4 py-32 md:py-40 relative"
       >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(var(--primary),0.15),transparent_70%)] pointer-events-none" />
-        <div className="max-w-4xl mx-auto text-center relative z-10 bg-card p-16 rounded-[3rem] shadow-xl">
-          <h2 className="text-4xl md:text-6xl font-black mb-8 leading-tight tracking-tighter">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(125,180,255,0.16),transparent_70%)] pointer-events-none" />
+        <div className="max-w-4xl mx-auto text-center relative z-10 liquid-glass-card p-10 sm:p-16 rounded-[3rem] overflow-hidden">
+          <div className="absolute -top-24 -right-24 size-64 rounded-full bg-sky-300/20 dark:bg-sky-400/10 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-24 -left-24 size-64 rounded-full bg-indigo-300/20 dark:bg-indigo-400/10 blur-3xl pointer-events-none" />
+          <h2 className="text-4xl md:text-6xl font-black mb-8 leading-tight tracking-tighter relative z-10">
             Looking for a developer who builds <br className="hidden md:block"/>
             <span className="gradient-text">extraordinary</span> products?
           </h2>
-          <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-2xl mx-auto">
+          <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-2xl mx-auto relative z-10">
             If you have an opportunity that deserves someone who actually delivers, let&apos;s build the future together.
           </p>
-          <Button asChild size="lg" className="rounded-full px-12 py-8 text-xl font-bold bg-foreground text-background hover:bg-foreground/90 hover:scale-105 transition-all shadow-[0_0_30px_rgba(var(--primary),0.3)]">
+          <Button asChild size="lg" className="rounded-full px-10 sm:px-12 py-7 sm:py-8 text-lg sm:text-xl font-bold liquid-glass-btn-primary hover:scale-[1.03] active:scale-95 relative z-10">
             <a href="mailto:vasantjv2005@gmail.com">
               <Send className="mr-3 size-6" />
               Let’s Talk Now
@@ -182,12 +185,12 @@ export default function Portfolio() {
       </motion.section>
 
       {/* Footer */}
-      <footer className="border-t border-black/5 dark:border-white/10 mt-20 bg-background/80 backdrop-blur-xl relative z-20 pb-24 md:pb-10">
+      <footer className="border-t border-white/60 dark:border-white/10 mt-20 glass relative z-20 pb-12 md:pb-10">
         <div className="container mx-auto px-4 py-12">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-muted-foreground">
             <div className="flex items-center gap-4">
-              <div className="size-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
-                <span className="text-primary font-bold">V</span>
+              <div className="size-10 rounded-full liquid-glass-pill flex items-center justify-center">
+                <span className="text-foreground font-bold">V</span>
               </div>
               <div>
                 <p className="font-semibold text-foreground">Vasant Jevengekar</p>
@@ -196,7 +199,7 @@ export default function Portfolio() {
             </div>
             
             <div className="flex items-center md:items-end">
-              <p className="flex items-center gap-2 text-sm bg-secondary/50 px-4 py-2 rounded-full border border-black/5 dark:border-white/10 text-foreground">
+              <p className="flex items-center gap-2 text-sm liquid-glass-pill px-4 py-2 rounded-full text-foreground">
                 <span className="relative flex size-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full size-2 bg-green-500"></span>
@@ -207,6 +210,7 @@ export default function Portfolio() {
           </div>
         </div>
       </footer>
+      </main>
     </div>
   )
 }

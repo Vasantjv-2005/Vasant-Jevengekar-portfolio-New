@@ -13,59 +13,69 @@ export function AnimatedBackground() {
   if (!mounted) return null
 
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-      {/* Grid Pattern */}
-      <div className="absolute inset-0 grid-pattern opacity-50" />
-      
-      {/* Dynamic Glowing Orbs */}
+    <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-gradient-to-br from-[#ffffff] via-[#f8f9fb] to-[#f2f4f7] dark:from-[#09090b] dark:via-[#111114] dark:to-[#0a0a0c]">
+      {/* Subtle White & Silver Pearl Radial Sheen */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_60%_at_50%_0%,rgba(255,255,255,0.9),transparent)] dark:bg-[radial-gradient(ellipse_90%_60%_at_50%_0%,rgba(255,255,255,0.06),transparent)]" />
+
+      {/* Soft Silver-White Ambient Orb (Top Left) */}
       <motion.div
-        className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-primary/20 blur-[120px]"
+        className="absolute -top-[12%] -left-[8%] w-[55vw] h-[55vw] max-w-[820px] max-h-[820px] rounded-full bg-zinc-200/50 dark:bg-white/[0.04] blur-[110px]"
         animate={{
-          x: [0, 100, 0],
+          x: [0, 70, 0],
           y: [0, 50, 0],
           scale: [1, 1.1, 1],
         }}
         transition={{
-          duration: 20,
+          duration: 22,
           repeat: Infinity,
-          ease: "linear",
+          ease: "easeInOut",
         }}
       />
+
+      {/* Pure White Highlight Orb (Top Right) */}
       <motion.div
-        className="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-accent/20 blur-[120px]"
+        className="absolute top-[12%] -right-[10%] w-[50vw] h-[50vw] max-w-[740px] max-h-[740px] rounded-full bg-white/80 dark:bg-zinc-400/[0.05] blur-[110px]"
         animate={{
-          x: [0, -100, 0],
-          y: [0, -50, 0],
-          scale: [1, 1.2, 1],
+          x: [0, -60, 0],
+          y: [0, 65, 0],
+          scale: [1, 1.12, 1],
+        }}
+        transition={{
+          duration: 26,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+
+      {/* Mid-Page Soft Neutral Silver Orb */}
+      <motion.div
+        className="absolute top-[45%] left-[25%] w-[48vw] h-[48vw] max-w-[680px] max-h-[680px] rounded-full bg-neutral-200/45 dark:bg-white/[0.035] blur-[120px]"
+        animate={{
+          x: [0, -50, 40, 0],
+          y: [0, 40, -30, 0],
+          scale: [1, 1.1, 0.96, 1],
+        }}
+        transition={{
+          duration: 28,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+
+      {/* Soft Pearl-White Orb (Bottom) */}
+      <motion.div
+        className="absolute -bottom-[15%] right-[15%] w-[50vw] h-[50vw] max-w-[720px] max-h-[720px] rounded-full bg-stone-200/45 dark:bg-zinc-300/[0.04] blur-[120px]"
+        animate={{
+          x: [0, 60, 0],
+          y: [0, -45, 0],
+          scale: [1, 1.08, 1],
         }}
         transition={{
           duration: 25,
           repeat: Infinity,
-          ease: "linear",
+          ease: "easeInOut",
         }}
       />
-
-      {/* Floating Particles */}
-      {[...Array(20)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute w-1 h-1 bg-white/40 rounded-full"
-          initial={{
-            x: Math.random() * (typeof window !== "undefined" ? window.innerWidth : 1000),
-            y: Math.random() * (typeof window !== "undefined" ? window.innerHeight : 1000),
-          }}
-          animate={{
-            y: [null, Math.random() * -500],
-            opacity: [0, 1, 0],
-          }}
-          transition={{
-            duration: Math.random() * 10 + 10,
-            repeat: Infinity,
-            ease: "linear",
-            delay: Math.random() * 5,
-          }}
-        />
-      ))}
     </div>
   )
 }

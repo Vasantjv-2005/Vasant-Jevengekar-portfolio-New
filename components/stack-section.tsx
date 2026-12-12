@@ -120,7 +120,7 @@ export function StackSection() {
       <div className="max-w-6xl mx-auto">
         {/* Section Header */}
         <div className="text-center mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full liquid-glass-pill text-indigo-700 dark:text-sky-300 text-xs font-semibold mb-3">
             <Cpu className="size-3.5" />
             <span>Technical Capabilities</span>
           </div>
@@ -137,7 +137,7 @@ export function StackSection() {
           {stackCategories.map((cat) => (
             <MagicCard
               key={cat.num}
-              className="glass-card rounded-3xl p-6 md:p-7 border border-black/10 dark:border-white/10 flex flex-col justify-between relative overflow-hidden group shadow-lg hover:border-primary/40 transition-all duration-300"
+              className="liquid-glass-card rounded-3xl p-6 md:p-7 flex flex-col justify-between relative overflow-hidden group transition-all duration-300 hover:-translate-y-1"
               glareColor={cat.accentGlow}
             >
               {/* Subtle background number watermark */}
@@ -149,7 +149,7 @@ export function StackSection() {
                 {/* Header */}
                 <div className="flex items-center justify-between gap-3 mb-4 relative z-10">
                   <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-2xl bg-secondary/80 dark:bg-white/[0.05] border border-black/5 dark:border-white/10 glow-border">
+                    <div className="p-2.5 rounded-2xl liquid-glass-pill">
                       {cat.icon}
                     </div>
                     <div>
@@ -173,7 +173,7 @@ export function StackSection() {
                     <motion.div
                       key={tech.name}
                       whileHover={{ y: -2, scale: 1.04 }}
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-secondary/50 dark:bg-white/[0.04] border border-black/10 dark:border-white/10 hover:border-primary/50 hover:bg-secondary/80 dark:hover:bg-white/[0.08] transition-all shadow-sm cursor-default"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full liquid-glass-btn cursor-default"
                     >
                       {tech.icon ? (
                         <div className="relative size-4 shrink-0">
